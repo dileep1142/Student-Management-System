@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Student</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .form-section { background: #f9f9f9; padding: 20px; border-radius: 8px; width: 300px; }
+    input { padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; width: 90%; }
+    button { padding: 8px 15px; background-color: #2196F3; color: white; border: none; cursor: pointer; border-radius: 4px; width: 100%;}
+    .cancel-link { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #666; }
+  </style>
+</head>
+<body>
+
+<h2>Edit Student Details</h2>
+
+<div class="form-section">
+  <!-- Notice we use th:object to bind the student data passed from the controller -->
+  <form th:action="@{/update-student/{id}(id=${student.id})}" method="post" th:object="${student}">
+
+    <label>Name:</label>
+    <!-- th:field="*{name}" automatically fills the input with the current name -->
+    <input type="text" th:field="*{name}" required>
+
+    <label>Age:</label>
+    <input type="number" th:field="*{age}" required>
+
+    <label>Skill:</label>
+    <input type="text" th:field="*{skill}" required>
+
+    <button type="submit">Update Student</button>
+  </form>
+
+  <a th:href="@{/view-students}" class="cancel-link">Cancel</a>
+</div>
+
+</body>
+</html>
